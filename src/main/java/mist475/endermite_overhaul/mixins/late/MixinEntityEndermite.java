@@ -3,7 +3,6 @@ package mist475.endermite_overhaul.mixins.late;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.item.Item;
 import net.minecraft.util.DamageSource;
-import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -61,7 +60,7 @@ public abstract class MixinEntityEndermite extends EntityMob {
      */
     @Overwrite
     protected Item getDropItem() {
-        if (this.rand.nextDouble() <= MathHelper.clamp_double((double) ticksExisted / 12000, 0, 1)) {
+        if (this.rand.nextDouble() <= Math.min((double) ticksExisted / 12000, 1)) {
             return Item.getItemFromBlock(ModBlocks.ENDERMITE_EGG.get());
         }
         return null;

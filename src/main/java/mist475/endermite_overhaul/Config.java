@@ -5,7 +5,6 @@ import java.util.Arrays;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-import net.minecraft.util.MathHelper;
 import net.minecraftforge.common.config.Configuration;
 
 import org.apache.commons.lang3.ArrayUtils;
@@ -142,7 +141,7 @@ public class Config {
                     "input string is not splittable to int,int,int,boolean, int (only if not default). e.g. (1,1,1,1,false,0)");
             }
             // set between 0 and 100
-            var spawnChance = MathHelper.clamp_int(NumberUtils.createInteger(input[0]), 0, 100);
+            var spawnChance = Math.min(NumberUtils.createInteger(input[0]), 100);
             var minY = NumberUtils.createInteger(input[1]);
             var maxY = NumberUtils.createInteger(input[2]);
             var spawnOnSurface = input[3].equals("true");
