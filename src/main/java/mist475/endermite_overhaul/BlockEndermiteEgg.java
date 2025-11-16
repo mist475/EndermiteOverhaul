@@ -17,7 +17,6 @@ import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.item.ItemStack;
 import net.minecraft.stats.StatList;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.MathHelper;
 import net.minecraft.world.Explosion;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
@@ -220,7 +219,7 @@ public class BlockEndermiteEgg extends Block implements ITileEntityProvider {
 
     @Override
     public int getExpDrop(IBlockAccess world, int metadata, int fortune) {
-        return MathHelper.getRandomIntegerInRange(rand, 10, 20);
+        return 10 + rand.nextInt(11);
     }
 
     @Override
